@@ -18,3 +18,27 @@ def add_student(request):
         serializer.save()                                
         return Response(serializer.data)
     return Response(serializer.errors)
+
+
+@api_view(['PUT'])
+def update_student(request, id):
+    try:
+        student = Student.objects.get(id=id)
+    except Student.DoesNotExist:
+        return Response({'error': 'Student not found'})
+    
+    serializer = StudentSerializer(student, data=request.data)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data)
+    return Response(serializer.errors)
+
+@api_view(['DELETE'])
+def delete_student(request, id):
+    try:
+        student = Student.objects.get(id=id)
+    except Student.DoesNotExist:
+        return Response({'error': 'Student not found'})
+    
+    student.delete()
+    return Response({'message': 'Student deleted successfully'})
